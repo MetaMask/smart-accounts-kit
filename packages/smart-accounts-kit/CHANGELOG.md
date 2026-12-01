@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Bumped @metamask/delegation-deployments from `^2.0.0` to `^2.1.0` ([#305](https://github.com/MetaMask/smart-accounts-kit/pull/305))
 
+### Fixed
+
+- `createx402DelegationProvider` now throws when the `parentPermissionContext` does not delegate to the delegator of the new delegation, instead of creating an invalid delegation chain ([#315](https://github.com/MetaMask/smart-accounts-kit/pull/315))
+
 ## [2.0.0]
 
 ### Changed

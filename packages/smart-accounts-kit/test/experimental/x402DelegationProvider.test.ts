@@ -19,6 +19,7 @@ const delegationMocks = vi.hoisted(() => ({
 }));
 
 const delegationCoreMocks = vi.hoisted(() => ({
+  ANY_BENEFICIARY: '0x0000000000000000000000000000000000000a11',
   createAllowedCalldataTerms: vi.fn(),
   createRedeemerTerms: vi.fn(),
   decodeRedeemerTerms: vi.fn(),
@@ -49,6 +50,7 @@ const mockTimestampEnforcer =
   '0x2000000000000000000000000000000000000005' as Hex;
 const mockDelegator = '0x3000000000000000000000000000000000000003' as Hex;
 const mockRootDelegator = '0x3100000000000000000000000000000000000003' as Hex;
+const mockAccountAddress = '0x8000000000000000000000000000000000000008' as Hex;
 const mockSignature = '0xabc123' as Hex;
 const mockTypedData = { domain: {}, message: {} };
 const mockPermissionContext = '0xfeed' as Hex;
@@ -76,7 +78,7 @@ const mockRequirements: PaymentRequirements = {
 
 const createMockAccount = (overrides: Partial<Account> = {}): Account =>
   ({
-    address: '0x8000000000000000000000000000000000000008',
+    address: mockAccountAddress,
     signTypedData: vi.fn().mockResolvedValue(mockSignature),
     ...overrides,
   }) as unknown as Account;
@@ -145,7 +147,7 @@ describe('createx402DelegationProvider', () => {
     delegationMocks.encodeDelegations.mockReturnValue(mockPermissionContext);
     delegationMocks.decodeDelegations.mockReturnValue([
       {
-        delegate: '0xb00000000000000000000000000000000000000b',
+        delegate: mockAccountAddress,
         delegator: mockRootDelegator,
         authority: mockAuthority,
         caveats: [],

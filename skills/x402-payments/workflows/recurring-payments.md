@@ -89,6 +89,43 @@ const erc7710Client = new x402Erc7710Client({
 
 For API reference, see [`createx402DelegationProvider`](https://docs.metamask.io/smart-accounts-kit/reference/x402.md).
 
+## Check the seller's payment requirements
+
+`x402Erc7710Client` only pays when the seller's payment requirements set `extra.assetTransferMethod` to `'erc7710'`, as shown in [Seller endpoint setup](./seller-endpoint-setup.md). For any other value, `createPaymentPayload` throws and no payment is made. For a standard `exact` seller that omits the field, the error is:
+
+```text
+x402Erc7710Client can only process assetTransferMethod "erc7710". Received: undefined
+```
+
+To also pay standard `exact` sellers, create the client with a `fallbackClient`. It receives every requirement that isn't `erc7710`. This example wraps `ExactEvmScheme` from `@x402/evm` (install it with `npm install @x402/evm`). The fallback pays from `payerAccount`'s own token balance, not from the granted periodic budget:
+
+```typescript
+import type { PaymentRequirements } from '@x402/core/types'
+import { ExactEvmScheme } from '@x402/evm/exact/client'
+
+const payerAccount = privateKeyToAccount('<PAYER_PRIVATE_KEY>')
+const exactEvmScheme = new ExactEvmScheme(payerAccount)
+
+const erc7710Client = new x402Erc7710Client({
+  delegationProvider: createx402DelegationProvider({
+    account: sessionAccount,
+    parentPermissionContext: permission.context,
+    from: permission.from,
+  }),
+  fallbackClient: {
+    scheme: 'exact',
+    createPaymentPayload: (x402Version, paymentRequirements, context) =>
+      exactEvmScheme.createPaymentPayload(
+        x402Version,
+        paymentRequirements as PaymentRequirements,
+        context,
+      ),
+  },
+})
+```
+
+The wrapper and the `PaymentRequirements` cast are needed because `x402Erc7710Client` types `network` as `string` and `extra` as optional, while `ExactEvmScheme` expects the stricter `PaymentRequirements` type from `@x402/core`.
+
 ## Register and wrap fetch
 
 Register the ERC-7710 client for all EVM networks, then create an HTTP client and wrap `fetch` with automatic payment handling. When a server responds with HTTP 402, the wrapped fetch creates a payment within the granted budget and retries the request:

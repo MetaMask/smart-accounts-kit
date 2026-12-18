@@ -6,7 +6,7 @@
  * Terms are encoded as 20-byte target, 32-byte big-endian value, then calldata bytes.
  */
 
-import { bytesToHex } from '@metamask/utils';
+import { bytesToHex } from '@metamask/byte-utils';
 import type { BytesLike } from '@metamask/utils';
 
 import {

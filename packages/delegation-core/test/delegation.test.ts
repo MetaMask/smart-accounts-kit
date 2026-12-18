@@ -1,4 +1,4 @@
-import { bytesToHex } from '@metamask/utils';
+import { bytesToHex } from '@metamask/byte-utils';
 import { describe, it, expect } from 'vitest';
 
 import {

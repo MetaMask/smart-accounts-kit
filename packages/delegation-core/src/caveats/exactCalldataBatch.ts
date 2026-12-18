@@ -7,7 +7,7 @@
  */
 
 import { decodeSingle, encodeSingle } from '@metamask/abi-utils';
-import { bytesToHex } from '@metamask/utils';
+import { bytesToHex } from '@metamask/byte-utils';
 import type { BytesLike } from '@metamask/utils';
 
 import { normalizeAddress } from '../internalUtils';

@@ -1,4 +1,4 @@
-import { bytesToHex, hexToBytes } from '@metamask/utils';
+import { bytesToHex, hexToBytes } from '@metamask/byte-utils';
 import type { BytesLike } from '@metamask/utils';
 
 import type { Hex } from './types';

@@ -1,5 +1,11 @@
-import { bytesToHex, hexToBytes, isHexString, remove0x } from '@metamask/utils';
-import type { Hex, BytesLike } from '@metamask/utils';
+import {
+  bytesToHex,
+  hexToBytes,
+  isHexString,
+  remove0x,
+} from '@metamask/byte-utils';
+import type { Hex } from '@metamask/byte-utils';
+import type { BytesLike } from '@metamask/utils';
 
 /**
  * Converts a numeric value to a hexadecimal string with zero-padding, without 0x prefix.

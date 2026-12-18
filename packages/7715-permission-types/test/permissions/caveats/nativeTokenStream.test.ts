@@ -1,5 +1,5 @@
-import { bigIntToHex } from '@metamask/utils';
-import type { Hex } from '@metamask/utils';
+import { bigIntToHex } from '@metamask/byte-utils';
+import type { Hex } from '@metamask/byte-utils';
 import { describe, it, expect } from 'vitest';
 
 import { makePermissionDecoderConfigs } from '../../../src/permissions';

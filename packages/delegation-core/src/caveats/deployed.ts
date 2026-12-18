@@ -6,8 +6,8 @@
  * Terms are encoded as 20-byte contract address, 32-byte left-padded salt, then creation bytecode bytes.
  */
 
+import { remove0x } from '@metamask/byte-utils';
 import type { BytesLike } from '@metamask/utils';
-import { remove0x } from '@metamask/utils';
 
 import {
   assertHexBytesMinLength,

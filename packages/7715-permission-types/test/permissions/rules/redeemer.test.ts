@@ -1,6 +1,6 @@
+import type { Hex } from '@metamask/byte-utils';
 import { createRedeemerTerms } from '@metamask/delegation-core';
 import { getChecksumAddress } from '@metamask/utils';
-import type { Hex } from '@metamask/utils';
 import { describe, it, expect } from 'vitest';
 
 import { redeemerRuleDecoder } from '../../../src/permissions/rules/redeemer';

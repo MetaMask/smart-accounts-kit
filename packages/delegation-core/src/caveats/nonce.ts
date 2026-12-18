@@ -6,7 +6,7 @@
  * Terms are encoded as one 32-byte word with the nonce right-aligned and zero-padded on the left.
  */
 
-import { isHexString } from '@metamask/utils';
+import { isHexString } from '@metamask/byte-utils';
 import type { BytesLike } from '@metamask/utils';
 
 import { assertHexByteExactLength } from '../internalUtils';

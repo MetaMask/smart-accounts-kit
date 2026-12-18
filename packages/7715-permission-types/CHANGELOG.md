@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Import the hex and bytes helpers from `@metamask/byte-utils` instead of `@metamask/utils` ([#319](https://github.com/MetaMask/smart-accounts-kit/pull/319))
+
 ## [2.0.0]
 
 ### Changed

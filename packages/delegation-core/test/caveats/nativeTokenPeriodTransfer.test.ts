@@ -1,4 +1,4 @@
-import { isStrictHexString } from '@metamask/utils';
+import { isStrictHexString } from '@metamask/byte-utils';
 import { describe, it, expect } from 'vitest';
 
 import {

@@ -1,10 +1,10 @@
+import { bigIntToHex, hexToBigInt } from '@metamask/byte-utils';
 import type { Caveat } from '@metamask/delegation-core';
 import {
   createExactCalldataTerms,
   createNativeTokenPeriodTransferTerms,
   decodeNativeTokenPeriodTransferTerms,
 } from '@metamask/delegation-core';
-import { bigIntToHex, hexToBigInt } from '@metamask/utils';
 
 import type { NativeTokenPeriodicPermission, Populated } from '../../types';
 import { expiryRuleDecoder } from '../rules/expiry';

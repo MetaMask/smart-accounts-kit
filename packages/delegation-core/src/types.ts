@@ -1,6 +1,6 @@
 import type { BytesLike } from '@metamask/utils';
 
-export type { Hex } from '@metamask/utils';
+export type { Hex } from '@metamask/byte-utils';
 
 /**
  * Represents a caveat that restricts or conditions a delegation.

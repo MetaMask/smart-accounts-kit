@@ -12,7 +12,7 @@
  * - bytes 92–end: first execution calldata, raw body only (no ABI length prefix; `firstCalldata` in Enforcer)
  */
 
-import { bytesToHex } from '@metamask/utils';
+import { bytesToHex } from '@metamask/byte-utils';
 import type { BytesLike } from '@metamask/utils';
 
 import {

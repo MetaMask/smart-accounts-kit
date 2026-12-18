@@ -68,6 +68,7 @@
     "vitest": "4.1.10"
   },
   "dependencies": {
+    "@metamask/byte-utils": "^0.1.0",
     "@metamask/delegation-core": "^3.0.0",
     "@metamask/utils": "^11.4.0"
   }

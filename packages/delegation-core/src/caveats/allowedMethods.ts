@@ -6,7 +6,7 @@
  * Terms are encoded as a concatenation of 4-byte function selectors with no padding between selectors.
  */
 
-import { bytesToHex, isHexString } from '@metamask/utils';
+import { bytesToHex, isHexString } from '@metamask/byte-utils';
 import type { BytesLike } from '@metamask/utils';
 
 import {

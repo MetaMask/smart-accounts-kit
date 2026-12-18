@@ -6,7 +6,7 @@
  * Terms are encoded as a 32-byte big-endian start index followed by the expected calldata bytes (not ABI-wrapped).
  */
 
-import { bytesToHex, remove0x } from '@metamask/utils';
+import { bytesToHex, remove0x } from '@metamask/byte-utils';
 import type { BytesLike } from '@metamask/utils';
 
 import {

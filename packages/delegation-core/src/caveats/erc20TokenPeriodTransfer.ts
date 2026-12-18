@@ -6,7 +6,7 @@
  * Terms are encoded as 20-byte token address then three 32-byte big-endian uint256 words: period amount, period duration, start date.
  */
 
-import { isHexString, bytesToHex } from '@metamask/utils';
+import { isHexString, bytesToHex } from '@metamask/byte-utils';
 import type { BytesLike } from '@metamask/utils';
 
 import {

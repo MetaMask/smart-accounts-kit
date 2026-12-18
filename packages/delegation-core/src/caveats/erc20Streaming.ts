@@ -6,7 +6,7 @@
  * Terms are encoded as 20-byte token address then four 32-byte big-endian uint256 words: initial amount, max amount, amount per second, start time.
  */
 
-import { bytesToHex, isHexString } from '@metamask/utils';
+import { bytesToHex, isHexString } from '@metamask/byte-utils';
 import type { BytesLike } from '@metamask/utils';
 
 import {

@@ -1,9 +1,9 @@
+import { hexToBigInt, hexToNumber } from '@metamask/byte-utils';
 import type { Caveat } from '@metamask/delegation-core';
 import {
   createExactCalldataTerms,
   createNativeTokenPeriodTransferTerms,
 } from '@metamask/delegation-core';
-import { hexToBigInt, hexToNumber } from '@metamask/utils';
 
 import type { NativeTokenAllowancePermission, Populated } from '../../types';
 import { expiryRuleDecoder } from '../rules/expiry';

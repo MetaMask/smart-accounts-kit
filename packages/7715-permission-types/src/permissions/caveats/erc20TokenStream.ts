@@ -1,10 +1,10 @@
+import { bigIntToHex, hexToBigInt } from '@metamask/byte-utils';
 import type { Caveat } from '@metamask/delegation-core';
 import {
   createERC20StreamingTerms,
   createValueLteTerms,
   decodeERC20StreamingTerms,
 } from '@metamask/delegation-core';
-import { bigIntToHex, hexToBigInt } from '@metamask/utils';
 
 import type { Erc20TokenStreamPermission, Populated } from '../../types';
 import { expiryRuleDecoder } from '../rules/expiry';

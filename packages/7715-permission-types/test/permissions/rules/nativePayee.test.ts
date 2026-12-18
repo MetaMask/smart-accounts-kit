@@ -1,6 +1,6 @@
+import type { Hex } from '@metamask/byte-utils';
 import { createAllowedTargetsTerms } from '@metamask/delegation-core';
 import { getChecksumAddress } from '@metamask/utils';
-import type { Hex } from '@metamask/utils';
 import { describe, it, expect } from 'vitest';
 
 import { nativePayeeRuleDecoder } from '../../../src/permissions/rules/payee';

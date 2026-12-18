@@ -1,4 +1,4 @@
-import type { Hex } from '@metamask/utils';
+import type { Hex } from '@metamask/byte-utils';
 
 import { DAY, MAX_UINT256 } from './constants';
 import { areOnlyMetaMaskFacilitatorAddresses } from './facilitatorAddresses';

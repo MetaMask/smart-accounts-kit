@@ -1,5 +1,5 @@
+import type { Hex } from '@metamask/byte-utils';
 import { createTimestampTerms } from '@metamask/delegation-core';
-import type { Hex } from '@metamask/utils';
 import { describe, it, expect } from 'vitest';
 
 import { expiryRuleDecoder } from '../../../src/permissions/rules/expiry';

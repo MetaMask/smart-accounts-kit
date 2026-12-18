@@ -50,6 +50,19 @@ export type { ExecutionStruct, CreateExecutionArgs } from './executions';
 
 export type { Caveats } from './caveatBuilder';
 
+export type {
+  ScopeConfig,
+  Erc20TransferScopeConfig,
+  Erc20StreamingScopeConfig,
+  Erc20PeriodicScopeConfig,
+  NativeTokenTransferScopeConfig,
+  NativeTokenStreamingScopeConfig,
+  NativeTokenPeriodicScopeConfig,
+  Erc721ScopeConfig,
+  OwnershipScopeConfig,
+  FunctionCallScopeConfig,
+} from './caveatBuilder/scope';
+
 export { createCaveat } from './caveats';
 
 export { BalanceChangeType } from '@metamask/delegation-core';

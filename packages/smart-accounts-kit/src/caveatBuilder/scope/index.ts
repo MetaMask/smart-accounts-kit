@@ -20,6 +20,18 @@ import { ScopeType } from '../../constants';
 import type { SmartAccountsEnvironment } from '../../types';
 import type { CoreCaveatBuilder } from '../coreCaveatBuilder';
 
+export type {
+  Erc20TransferScopeConfig,
+  Erc20StreamingScopeConfig,
+  Erc20PeriodicScopeConfig,
+  NativeTokenTransferScopeConfig,
+  NativeTokenStreamingScopeConfig,
+  NativeTokenPeriodicScopeConfig,
+  Erc721ScopeConfig,
+  OwnershipScopeConfig,
+  FunctionCallScopeConfig,
+};
+
 // We want to allow the scope `type` to be passed as either an enum reference,
 // or the enum's string value this generic accepts a union of scope configs, and
 // converts them to an identical union except the `type` parameter is converted

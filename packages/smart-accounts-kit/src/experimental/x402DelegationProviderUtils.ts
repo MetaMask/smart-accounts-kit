@@ -1,4 +1,5 @@
 import {
+  ANY_BENEFICIARY,
   createAllowedCalldataTerms,
   createRedeemerTerms,
   createTimestampTerms,
@@ -515,6 +516,7 @@ export const resolvex402DelegationCaveats = ({
  * @param config - Delegation provider config for context construction.
  * @param requirements - Payment requirements used to scope caveats.
  * @returns The resolved context used to create and sign a delegation.
+ * @throws If the leaf delegation of `parentPermissionContext` does not delegate to the delegator of the new delegation (`from`, or the account address), and is not an open delegation.
  */
 export const resolveDelegationCreationContext = async (
   config: x402DelegationProviderConfig,
@@ -589,6 +591,18 @@ export const resolveDelegationCreationContext = async (
 
     if (!parentDelegation) {
       throw new Error('Parent permission context is not a valid delegation');
+    }
+
+    // The DelegationManager requires each delegation to be created by the
+    // delegate of its parent, unless the parent is an open delegation.
+    const parentDelegate = normalizeAddress(parentDelegation.delegate);
+    if (
+      parentDelegate !== normalizeAddress(ANY_BENEFICIARY) &&
+      parentDelegate !== normalizeAddress(from)
+    ) {
+      throw new Error(
+        `Invalid delegation chain: the parent delegation delegates to ${parentDelegation.delegate}, but the new delegation is from ${from}. The parent delegation must delegate to the delegator of the new delegation, or be an open delegation.`,
+      );
     }
 
     createDelegationConfig = {

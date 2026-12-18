@@ -9,6 +9,7 @@ import { pad } from 'viem';
 import type { Account, Hex } from 'viem';
 import { describe, expect, it, vi } from 'vitest';
 
+import { ANY_BENEFICIARY } from '../../src/delegation';
 import {
   ensurePayeeSufficientlyConstrained,
   ensureRedeemerSufficientlyConstrained,
@@ -658,8 +659,8 @@ describe('x402DelegationProviderUtils', () => {
     });
 
     it('uses explicit from/salt and parent delegation when provided', async () => {
-      const parentDelegation = makeDelegation([]);
       const from = '0xb00000000000000000000000000000000000000b' as const;
+      const parentDelegation = { ...makeDelegation([]), delegate: from };
       const salt = `0x${'44'.repeat(32)}` as const;
 
       const result = await resolveDelegationCreationContext(
@@ -713,6 +714,130 @@ describe('x402DelegationProviderUtils', () => {
           },
         ),
       ).rejects.toThrow('Parent permission context is not a valid delegation');
+    });
+
+    it('throws when the parent delegation does not delegate to the account address', async () => {
+      const parentDelegation: Delegation = {
+        ...makeDelegation([]),
+        delegate: '0xd00000000000000000000000000000000000000d',
+      };
+
+      await expect(
+        resolveDelegationCreationContext(
+          {
+            account: mockAccount,
+            environment: baseEnvironment,
+            caveats: [],
+            parentPermissionContext: [parentDelegation],
+            salt: `0x${'33'.repeat(32)}`,
+          },
+          {
+            scheme: 'exact',
+            network: 'eip155:1',
+            asset: facilitatorA,
+            amount: '1',
+            payTo: payee,
+            maxTimeoutSeconds: 120,
+            extra: { facilitatorAddresses: [facilitatorA] },
+          },
+        ),
+      ).rejects.toThrow(
+        'Invalid delegation chain: the parent delegation delegates to 0xd00000000000000000000000000000000000000d, but the new delegation is from 0x8000000000000000000000000000000000000008',
+      );
+    });
+
+    it('throws when the parent delegation does not delegate to the explicit from address', async () => {
+      // The parent delegates to the account address, but `from` overrides it.
+      const parentDelegation = makeDelegation([]);
+
+      await expect(
+        resolveDelegationCreationContext(
+          {
+            account: mockAccount,
+            environment: baseEnvironment,
+            from: '0xb00000000000000000000000000000000000000b',
+            caveats: [],
+            parentPermissionContext: [parentDelegation],
+            salt: `0x${'33'.repeat(32)}`,
+          },
+          {
+            scheme: 'exact',
+            network: 'eip155:1',
+            asset: facilitatorA,
+            amount: '1',
+            payTo: payee,
+            maxTimeoutSeconds: 120,
+            extra: { facilitatorAddresses: [facilitatorA] },
+          },
+        ),
+      ).rejects.toThrow(
+        'Invalid delegation chain: the parent delegation delegates to 0x8000000000000000000000000000000000000008, but the new delegation is from 0xb00000000000000000000000000000000000000b',
+      );
+    });
+
+    it('accepts a parent delegation whose delegate matches the delegator with different casing', async () => {
+      const from = '0xAbCdEf0000000000000000000000000000000001' as const;
+      const parentDelegation: Delegation = {
+        ...makeDelegation([]),
+        delegate: '0xabcdef0000000000000000000000000000000001',
+      };
+
+      const result = await resolveDelegationCreationContext(
+        {
+          account: mockAccount,
+          environment: baseEnvironment,
+          from,
+          caveats: [],
+          parentPermissionContext: [parentDelegation],
+          salt: `0x${'33'.repeat(32)}`,
+        },
+        {
+          scheme: 'exact',
+          network: 'eip155:1',
+          asset: facilitatorA,
+          amount: '1',
+          payTo: payee,
+          maxTimeoutSeconds: 120,
+          extra: { facilitatorAddresses: [facilitatorA] },
+        },
+      );
+
+      expect(result.createDelegationConfig).toEqual(
+        expect.objectContaining({ from, parentDelegation }),
+      );
+    });
+
+    it('accepts an open parent delegation regardless of the delegator', async () => {
+      const from = '0xb00000000000000000000000000000000000000b' as const;
+      const parentDelegation: Delegation = {
+        ...makeDelegation([]),
+        delegate: ANY_BENEFICIARY,
+      };
+
+      const result = await resolveDelegationCreationContext(
+        {
+          account: mockAccount,
+          environment: baseEnvironment,
+          from,
+          caveats: [],
+          parentPermissionContext: [parentDelegation],
+          salt: `0x${'33'.repeat(32)}`,
+        },
+        {
+          scheme: 'exact',
+          network: 'eip155:1',
+          asset: facilitatorA,
+          amount: '1',
+          payTo: payee,
+          maxTimeoutSeconds: 120,
+          extra: { facilitatorAddresses: [facilitatorA] },
+        },
+      );
+
+      expect(result.createDelegationConfig).toEqual(
+        expect.objectContaining({ from, parentDelegation }),
+      );
+      expect(result.existingDelegations).toStrictEqual([parentDelegation]);
     });
 
     it('does not throw when facilitators are missing and redeemers are optional', async () => {
